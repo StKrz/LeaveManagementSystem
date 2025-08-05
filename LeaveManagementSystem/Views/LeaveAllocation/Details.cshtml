@@ -1,0 +1,77 @@
+﻿@model LeaveManagementSystem.Models.LeaveAllocations.EmployeeAllocationVM
+
+@{
+    ViewData["Title"] = "My Leave Allocations";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if (Model.LeaveAllocations.Any())
+            {
+
+            <h2 class="card-title text-center mb-4">My Leave Allocations for period @Model.LeaveAllocations[0].Period.Name</h2>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>Name:</strong> @Model.Firstname @Model.Lastname
+                </div>
+                <div class="col-md-4">
+                    <strong>Email:</strong> @Model.Email
+                </div>
+                <div class="col-md-4">
+                    <strong>Date of Birth:</strong> @Model.DateOfBirth.ToShortDateString()
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Leave Name</th>
+                        <th>Original Allocation</th>
+                        <th>Current Allocation</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var allocation in Model.LeaveAllocations)
+                    {
+                        <tr>
+                            <td>@allocation.LeaveType.Name</td>
+                            <td>
+                                <span class="badge rounded-pill bg-primary">
+
+                                    @allocation.Days
+
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill bg-warning">
+
+                                    @allocation.Days
+                                </span>
+                            </td>
+                            @* <td>@allocation.Period.Name</td> *@
+                            <td>
+                                <div class="col">
+                                    <a asp-controller="LeaveRequest" asp-action="Create" class="btn btn-success">Request Leave</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            }
+            else
+            {
+                <div class="alert alert-warning" role="alert">
+                    <h2>You have no allocations. Please contact your Administrator.</h2>
+                </div>
+            }
+
+            <a class="btn btn-secondary mt-3" asp-controller="Home" asp-action="Index">Back to Home</a>
+        </div>
+    </div>
+</div>
